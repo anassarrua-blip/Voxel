@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ein kompaktes Voxel-Browserspiel mit Blockabbau und Blockplatzierung." />
+    <title>Voxel</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="Interaktive Voxel-Welt"></canvas>
+
+    <header class="hud">
+      <div class="brand">VOXEL</div>
+      <div class="stats">
+        <span id="coordinates">X 0.0 · Y 0.0 · Z 0.0</span>
+        <span id="fps">– FPS</span>
+      </div>
+    </header>
+
+    <aside class="help" aria-label="Steuerung">
+      <strong>Steuerung</strong>
+      <span><kbd>WASD</kbd> Bewegen</span>
+      <span><kbd>Shift</kbd> Sprint</span>
+      <span><kbd>Leertaste</kbd> Springen</span>
+      <span><kbd>Linksklick</kbd> Block abbauen</span>
+      <span><kbd>Rechtsklick</kbd> Block platzieren</span>
+      <span><kbd>1–8</kbd> Block auswählen</span>
+      <span><kbd>R</kbd> Zurück zur Spawn</span>
+    </aside>
+
+    <div class="bottom-ui">
+      <div id="selected-block" class="selected-block">Gras</div>
+      <div id="palette" class="palette" aria-label="Blockauswahl"></div>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
