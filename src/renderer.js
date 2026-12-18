@@ -1,4 +1,4 @@
-import { BLOCKS } from './world.js';
+import { BLOCK, BLOCKS } from './world.js';
 
 const colorCache = new Map();
 
@@ -31,6 +31,13 @@ export function cubeFaces(x, y, z, view) {
       points: [point(0, 1, 0), point(1, 1, 0), point(1, 1, 1), point(0, 1, 1)],
     },
   ];
+}
+
+export function visibleCubeFaces(world, x, y, z, view) {
+  return cubeFaces(x, y, z, view).filter((face) => {
+    const [dx, dy, dz] = face.normal;
+    return world.getBlock(x + dx, y + dy, z + dz) === BLOCK.AIR;
+  });
 }
 
 export function shadeColor(color, factor) {
@@ -69,9 +76,9 @@ function drawPolygon(context, points, fill, stroke, lineWidth = 1) {
   }
 }
 
-function drawBlock(context, block, view) {
+function drawBlock(context, world, block, view) {
   const metadata = BLOCKS[block.type];
-  for (const face of cubeFaces(block.x, block.y, block.z, view)) {
+  for (const face of visibleCubeFaces(world, block.x, block.y, block.z, view)) {
     const baseColor = face.name === 'top'
       ? metadata.topColor ?? metadata.color
       : metadata.sideColor ?? metadata.color;
@@ -154,11 +161,11 @@ export class Renderer {
       || a.y - b.y);
 
     for (const block of blocks) {
-      drawBlock(context, block, this.view);
+      drawBlock(context, world, block, this.view);
     }
 
     if (highlight) {
-      const face = cubeFaces(highlight.x, highlight.y, highlight.z, this.view)
+      const face = visibleCubeFaces(world, highlight.x, highlight.y, highlight.z, this.view)
         .find((candidate) => candidate.name === highlight.face);
       if (face) {
         drawPolygon(context, face.points, 'rgba(255, 255, 255, 0.18)', '#f8fafc', 2);
