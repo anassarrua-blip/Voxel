@@ -1,4 +1,4 @@
-import { cubeFaces, project } from './renderer.js';
+import { project, visibleCubeFaces } from './renderer.js';
 
 export function pointInPolygon(point, polygon) {
   let inside = false;
@@ -29,7 +29,7 @@ export function pickBlock(world, view, point, width, height) {
       continue;
     }
 
-    for (const face of cubeFaces(x, y, z, view)) {
+    for (const face of visibleCubeFaces(world, x, y, z, view)) {
       if (!pointInPolygon(point, face.points)) {
         continue;
       }

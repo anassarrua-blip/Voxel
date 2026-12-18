@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { pickBlock, pointInPolygon } from '../src/picking.js';
-import { cubeFaces } from '../src/renderer.js';
+import { cubeFaces, visibleCubeFaces } from '../src/renderer.js';
 import { BLOCK, World } from '../src/world.js';
 
 const view = {
@@ -30,4 +30,13 @@ test('pickBlock returns the clicked face and placement normal', () => {
   const picked = pickBlock(world, view, point, 800, 600);
   assert.equal(picked.face, 'top');
   assert.deepEqual(picked.normal, [0, 1, 0]);
+});
+
+test('visibleCubeFaces hides faces against solid neighbors', () => {
+  const world = new World(3, 3);
+  world.setBlock(0, 0, 0, BLOCK.STONE);
+  world.setBlock(1, 0, 0, BLOCK.STONE);
+
+  const faces = visibleCubeFaces(world, 0, 0, 0, view);
+  assert.deepEqual(faces.map((face) => face.name).sort(), ['left', 'top']);
 });
